@@ -2,38 +2,23 @@ import java.util.Scanner;
 
 public class Task4 {
     public static void main(String[] args) {
-        try (Scanner scanner = new Scanner(System.in)) {
-            System.out.print("Введите количество строк M: ");
-            if (!scanner.hasNextInt()) {
-                System.out.println("Ошибка: M должно быть целым числом.");
-                return;
+        Scanner in = new Scanner(System.in);
+        System.out.print("Введите число строк и столбцов: ");
+        int m = in.nextInt();
+        int n = in.nextInt();
+        if (m <= 0 || n <= 0) {
+            System.out.println("Нужны положительные размеры.");
+            return;
+        }
+        int[][] matrix = new int[m][n];
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                // В первом столбце j = 0, а его номер равен 1.
+                matrix[i][j] = 5 * (j + 1);
+                System.out.print(matrix[i][j] + " ");
             }
-            int m = scanner.nextInt();
-            System.out.print("Введите количество столбцов N: ");
-            if (!scanner.hasNextInt()) {
-                System.out.println("Ошибка: N должно быть целым числом.");
-                return;
-            }
-            int n = scanner.nextInt();
-            if (m <= 0 || n <= 0) {
-                System.out.println("Ошибка: M и N должны быть положительными.");
-                return;
-            }
-
-            int[][] matrix = new int[m][n];
-            for (int i = 0; i < m; i++) {
-                for (int j = 0; j < n; j++) {
-                    matrix[i][j] = 5 * (j + 1);
-                }
-            }
-
-            System.out.println("Матрица:");
-            for (int[] row : matrix) {
-                for (int value : row) {
-                    System.out.printf("%6d", value);
-                }
-                System.out.println();
-            }
+            System.out.println();
         }
     }
+
 }

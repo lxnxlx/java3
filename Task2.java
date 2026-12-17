@@ -2,37 +2,28 @@ import java.util.Scanner;
 
 public class Task2 {
     public static void main(String[] args) {
-        try (Scanner scanner = new Scanner(System.in)) {
-            System.out.print("Введите размер массива N: ");
-            if (!scanner.hasNextInt()) {
-                System.out.println("Ошибка: размер должен быть целым числом.");
-                return;
-            }
-            int n = scanner.nextInt();
-            if (n <= 0) {
-                System.out.println("Ошибка: размер массива должен быть положительным.");
-                return;
-            }
-
-            int[] values = new int[n];
-            for (int i = 0; i < n; i++) {
-                System.out.print("A[" + (i + 1) + "] = ");
-                if (!scanner.hasNextInt()) {
-                    System.out.println("Ошибка: элемент массива должен быть целым числом.");
-                    return;
-                }
-                values[i] = scanner.nextInt();
-            }
-
-            int firstViolation = 0;
-            for (int i = 1; i < n; i++) {
-                if (Math.floorMod(values[i], 2) == Math.floorMod(values[i - 1], 2)) {
-                    firstViolation = i + 1; // Нумерация элементов массива начинается с 1.
-                    break;
-                }
-            }
-            System.out.println(firstViolation);
+        Scanner in = new Scanner(System.in);
+        System.out.print("Введите размер массива: ");
+        int n = in.nextInt();
+        if (n <= 0) {
+            System.out.println("Размер должен быть положительным.");
+            return;
         }
+        int[] a = new int[n];
+        System.out.println("Введите элементы массива:");
+        for (int i = 0; i < n; i++) {
+            a[i] = in.nextInt();
+        }
+        // Сравниваем чётность соседей, включая отрицательные числа.
+        for (int i = 1; i < n; i++) {
+            boolean leftEven = a[i - 1] % 2 == 0;
+            boolean rightEven = a[i] % 2 == 0;
+            if (leftEven == rightEven) {
+                System.out.println(i + 1); // В условии нумерация с единицы.
+                return;
+            }
+        }
+        System.out.println(0);
     }
-}
 
+}
